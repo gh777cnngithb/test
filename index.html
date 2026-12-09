@@ -95,15 +95,26 @@
       return n * (n + 1) / 2;
     }
 
-    function run() {
-      const input = document.getElementById("val");
-      const results = document.getElementById("results");
-      const n = Number(input.value);
+function run() {
+  const input = document.getElementById("val");
+  const results = document.getElementById("results");
+  const value = input.value.trim();
 
-      if (input.value === "" || !Number.isInteger(n) || n < 0) {
-        results.textContent = "Enter a non-negative whole number.";
-        return;
-      }
+  if (!/^\d+$/.test(value)) {
+    results.textContent = "Enter a non-negative whole number.";
+    return;
+  }
+
+  const n = BigInt(value);
+  let result = 1n;
+
+  for (let i = 2n; i <= n; i++) {
+    result *= i;
+  }
+
+  results.textContent = result.toString();
+}
+
 
       results.textContent = `${n}: ${numberSum(n)}`;
     }
