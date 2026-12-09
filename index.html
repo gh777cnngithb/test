@@ -32,26 +32,21 @@
     </div>
     <p id="results" aria-live="polite">-</p>
   </main>
+<script>
+  function run() {
+    const value = document.getElementById("val").value.trim();
+    const results = document.getElementById("results");
 
-  <script>
-    function run() {
-      const value = document.getElementById("val").value.trim();
-      const results = document.getElementById("results");
-
-      if (!/^\d+$/.test(value)) {
-        results.textContent = "Enter a non-negative whole number.";
-        return;
-      }
-
-      const n = BigInt(value);
-      let result = 1n;
-
-      for (let i = 2n; i <= n; i++) {
-        result *= i;
-      }
-
-      results.textContent = result.toString();
+    if (!/^\d+$/.test(value)) {
+      results.textContent = "Enter a non-negative whole number.";
+      return;
     }
-  </script>
+
+    const n = BigInt(value);
+    const sum = n * (n + 1n) / 2n;
+
+    results.textContent = `${n}: ${sum}`;
+  }
+</script>
 </body>
 </html>
