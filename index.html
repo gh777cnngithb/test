@@ -1,25 +1,81 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number Sum</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .form-box {
+      width: 100%;
+      padding: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .form-box input,
+    .form-box button {
+      min-width: 0;
+      padding: 12px;
+      font-size: 16px;
+    }
+
+    .form-box input {
+      flex: 1;
+      max-width: 400px;
+    }
+
+    @media (max-width: 480px) {
+      .form-box {
+        flex-direction: column;
+      }
+
+      .form-box input,
+      .form-box button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
 <body>
 
-<input id="val">
-<input type="Submit" onclick="run();">
-<p id="results"></p>
+  <div class="form-box">
+    <input id="val" type="number" min="0" step="1" placeholder="Enter a number">
+    <button type="button" onclick="run()">Submit</button>
+  </div>
 
-<script>
-function numberSum(N) {
-  var total = 0;
-    for(var i = 1; i <= N; i++){
-      total += i;
+  <p id="results"></p>
+
+  <script>
+    function numberSum(n) {
+      return n * (n + 1) / 2;
     }
-    return total;
-}
 
-function run(){
-  val = document.getElementById("val").value;
-  document.getElementById("results").innerHTML=val+": "+numberSum(val)
-  }
-</script>
+    function run() {
+      const n = Number(document.getElementById("val").value);
+      const results = document.getElementById("results");
+
+      if (!Number.isInteger(n) || n < 0) {
+        results.textContent = "Enter a non-negative whole number.";
+        return;
+      }
+
+      results.textContent = `${n}: ${numberSum(n)}`;
+    }
+  </script>
 
 </body>
 </html>
