@@ -91,6 +91,9 @@
 
     results.textContent = sum.toString();
   }
+    window.addEventListener("pageshow", () => {
+    document.getElementById("val").value = "";
+  });  
 </script>
 </body>
 </html>
