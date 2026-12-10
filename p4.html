@@ -1,86 +1,86 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not working</title>
-
+  <title>P4</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
+    * { box-sizing: border-box; }
     body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
+      margin: 0; min-height: 100vh; padding: 24px;
+      display: grid; place-items: center;
+      font-family: Arial, sans-serif; background: #f3f6fa;
     }
-
-    body {
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      padding: 1vw;
-      background: yellow;
-      color: red;
-      font-family: Arial, Helvetica, sans-serif;
-      font-weight: bold;
-      overflow: hidden;
-    }
-
-    #message {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      line-height: 1.05;
+    .app { width: 100%; max-width: 600px; text-align: center; }
+    .form-box { display: flex; flex-direction: column; gap: 10px; }
+    input, button { width: 100%; padding: 14px; font-size: 16px; border-radius: 8px; }
+    input { border: 2px solid #8a96a3; }
+    button { border: 0; color: white; background: #155eef; cursor: pointer; font-weight: bold; width: 10%; }
+    #results {
+      min-height: 64px; margin-top: 24px; padding: 18px;
+      border: 2px solid #155eef; border-radius: 10px;
+      background: white; color: #123b82; font-size: 24px;
+      font-weight: bold; overflow-wrap: anywhere;
     }
   </style>
-</head>
+  </head>
+<script>
+  document.addEventListener("contextmenu", event => event.preventDefault());
+</script>
+<title>APERI CRYPTATUM</title>
 
-<body>
-  <div id="message">
-    <div>Page not working.</div>
-    <div>La page ne fonctionne pas.</div>
-    <div>La pagina non funziona.</div>
-    <div>La página no funciona.</div>
-    <div>Η σελίδα δεν λειτουργεί.</div>
-    <div>Die Seite funktioniert nicht.</div>
-  </div>
+<p style="text-align: center;">DA ARCANUM TUUM: <input id="key" type="password"></p>
+<button id="open">-</button>
+<p id="status"></p>
 
-  <script>
-    const message = document.getElementById("message");
+<script>
+const encryptedPage = {
+  salt: "aBynuq/uW+hCZE12f+mz8w==",
+  iv: "sKhcauB0O/zET1GC",
+  ciphertext: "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"};
 
-    function fitText() {
-      let low = 8;
-      let high = Math.max(window.innerWidth, window.innerHeight);
-      let best = low;
+const enc = new TextEncoder();
+const dec = new TextDecoder();
 
-      while (low <= high) {
-        const size = Math.floor((low + high) / 2);
-        message.style.fontSize = size + "px";
+function fromB64(s) {
+  return Uint8Array.from(atob(s), c => c.charCodeAt(0));
+}
 
-        if (
-          message.scrollWidth <= message.clientWidth &&
-          message.scrollHeight <= message.clientHeight
-        ) {
-          best = size;
-          low = size + 1;
-        } else {
-          high = size - 1;
-        }
-      }
+async function deriveKey(password, salt) {
+  const material = await crypto.subtle.importKey(
+    "raw", enc.encode(password), "PBKDF2", false, ["deriveKey"]
+  );
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt, iterations: 310000, hash: "SHA-256" },
+    material,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["decrypt"]
+  );
+}
 
-      message.style.fontSize = best + "px";
-    }
+document.getElementById("open").onclick = async () => {
+  const status = document.getElementById("status");
+  try {
+    const password = document.getElementById("key").value;
+    if (!password) throw new Error();
 
-    window.addEventListener("resize", fitText);
-    fitText();
-  </script>
-</body>
-</html>
+    const salt = fromB64(encryptedPage.salt);
+    const iv = fromB64(encryptedPage.iv);
+    const key = await deriveKey(password, salt);
+    const plaintext = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv },
+      key,
+      fromB64(encryptedPage.ciphertext)
+    );
 
+    const url = URL.createObjectURL(
+      new Blob([dec.decode(plaintext)], { type: "text/html" })
+    );
+    window.open(url, "_blank");
+    status.textContent = "";
+  } catch {
+    status.textContent = "Decyptatio defecit. Inspice clavem secretam atque valores insertos.";
+  }
+};
+</script>
