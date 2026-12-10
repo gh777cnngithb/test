@@ -35,7 +35,9 @@
     </div>
     <p id="results" aria-live="polite">-</p>
     
-    <a class="round-button" href="p2.html"></a>
+<a class="round-button" href="p2.html"> </a>
+<a class="round-button" href="p3.html"> </a>
+<a class="round-button" href="p4.html"> </a>
 
 <style>
   .round-button {
@@ -45,7 +47,11 @@
     border-radius: 50%;
     background: #2563eb;
   }
-
+    .round-button[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
   .round-button:hover {
     background: #1d4ed8;
   }
@@ -53,6 +59,24 @@
     
 </main>
 <script>
+// <a class="round-button" href="p2.html" aria-disabled="true"> </a>
+  const input = document.getElementById("val");
+  const buttons = document.querySelectorAll(".round-button");
+  const prefix = "";
+
+  input.addEventListener("input", () => {
+    const enabled = input.value.startsWith(prefix);
+
+    buttons.forEach(button => {
+      button.setAttribute("aria-disabled", String(!enabled));
+      if (enabled) {
+        button.removeAttribute("tabindex");
+      } else {
+        button.setAttribute("tabindex", "-1");
+      }
+    });
+  });
+  
   function run() {
     const value = document.getElementById("val").value.trim();
     const results = document.getElementById("results");
