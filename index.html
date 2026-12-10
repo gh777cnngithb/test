@@ -35,9 +35,9 @@
     </div>
     <p id="results" aria-live="polite">-</p>
     
-<a class="round-button" href="p2.html"> </a>
-<a class="round-button" href="p3.html"> </a>
-<a class="round-button" href="p4.html"> </a>
+<a class="round-button" href="p2.html" aria-disabled="true"> </a>
+<a class="round-button" href="p3.html" aria-disabled="true"> </a>
+<a class="round-button" href="p4.html" aria-disabled="true"> </a>
 
 <style>
   .round-button {
@@ -59,13 +59,13 @@
     
 </main>
 <script>
-// <a class="round-button" href="p2.html" aria-disabled="true"> </a>
   const input = document.getElementById("val");
   const buttons = document.querySelectorAll(".round-button");
-  const prefix = "";
+//  const prefix = "";
 
   input.addEventListener("input", () => {
-    const enabled = input.value.startsWith(prefix);
+//    const enabled = input.value.startsWith(prefix);
+    const enabled = Number(input.value) > 10 ** 100;
 
     buttons.forEach(button => {
       button.setAttribute("aria-disabled", String(!enabled));
