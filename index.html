@@ -34,7 +34,24 @@
       <button type="button" onclick="run()">INTRA</button>
     </div>
     <p id="results" aria-live="polite">-</p>
-  </main>
+    
+    <a class="round-button" href="p2.html"></a>
+
+<style>
+  .round-button {
+    display: inline-block;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #2563eb;
+  }
+
+  .round-button:hover {
+    background: #1d4ed8;
+  }
+</style>
+    
+</main>
 <script>
   function run() {
     const value = document.getElementById("val").value.trim();
@@ -46,10 +63,14 @@
     }
 
     const n = BigInt(value);
-    const sum = n * (n + 1n) / 2n;
+    const sum = (n * (n + 1n)) / 2n;
 
-    results.textContent = `${sum}`;
+    results.textContent = sum.toString();
   }
 </script>
 </body>
 </html>
+
+
+
+
