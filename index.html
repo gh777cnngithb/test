@@ -5,99 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Summarium</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; min-height: 100vh; padding: 24px;
-      display: grid; place-items: center;
-      font-family: Arial, sans-serif; background: #f3f6fa;
-    }
-    .app { width: 100%; max-width: 600px; text-align: center; }
-    .form-box { display: flex; flex-direction: column; gap: 10px; }
-    input, button { width: 100%; padding: 14px; font-size: 16px; border-radius: 8px; }
-    input { border: 2px solid #8a96a3; }
-    button { border: 0; color: white; background: #155eef; cursor: pointer; font-weight: bold; }
-    #results {
-      min-height: 64px; margin-top: 24px; padding: 18px;
-      border: 2px solid #155eef; border-radius: 10px;
-      background: white; color: #123b82; font-size: 24px;
-      font-weight: bold; overflow-wrap: anywhere;
-    }
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px;display:grid;place-items:center;font-family:Arial,sans-serif;background:#f3f6fa}
+.app{width:100%;max-width:600px;text-align:center}
+.form-box{display:flex;flex-direction:column;gap:10px}
+input,button{width:100%;padding:14px;font-size:16px;border-radius:8px}
+input{border:2px solid #8a96a3}
+button{border:0;color:#fff;background:#155eef;cursor:pointer;font-weight:bold}
+#results{min-height:64px;margin-top:24px;padding:18px;border:2px solid #155eef;border-radius:10px;background:#fff;color:#123b82;font-size:24px;font-weight:bold;overflow-wrap:anywhere}
+.round-button{display:inline-block;width:48px;height:48px;border-radius:50%;background:#2563eb;margin:12px 6px 0}
+.round-button[aria-disabled="true"]{pointer-events:none;opacity:0.5;cursor:not-allowed}
+.round-button:hover{background:#1d4ed8}
   </style>
-</head>
   <script>
-  document.addEventListener("contextmenu", event => event.preventDefault());
-</script>
+    document.addEventListener("contextmenu", event => event.preventDefault());
+  </script>
+</head>
 <body>
   <main class="app">
     <div class="form-box">
-      <input id="val" type="text" inputmode="numeric" placeholder="Numerum insere">
+      <input id="val" type="text" inputmode="numeric" placeholder="tessera insere" autocomplete="off">
       <button type="button" onclick="run()">INTRA</button>
     </div>
     <p id="results" aria-live="polite">-</p>
-    
-<a class="round-button" href="p2.html" aria-disabled="true"> </a>
-<a class="round-button" href="p3.html" aria-disabled="true"> </a>
-<a class="round-button" href="p4.html" aria-disabled="true"> </a>
 
-<style>
-  .round-button {
-    display: inline-block;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: #2563eb;
-  }
-    .round-button[aria-disabled="true"] {
-    pointer-events: none;
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-  .round-button:hover {
-    background: #1d4ed8;
-  }
-</style>
-    
-</main>
-<script>
-  const input = document.getElementById("val");
-  const buttons = document.querySelectorAll(".round-button");
-//  const prefix = "";
+    <a class="round-button" href="p2.html" aria-disabled="true"></a>
+    <a class="round-button" href="p3.html" aria-disabled="true"></a>
+    <a class="round-button" href="p4.html" aria-disabled="true"></a>
+    <a class="round-button" href="p5.html" aria-disabled="true"></a>
+  </main>
 
-  input.addEventListener("input", () => {
-//    const enabled = input.value.startsWith(prefix);
-    const enabled = Number(input.value) > 10 ** 100;
-
-    buttons.forEach(button => {
-      button.setAttribute("aria-disabled", String(!enabled));
-      if (enabled) {
-        button.removeAttribute("tabindex");
-      } else {
-        button.setAttribute("tabindex", "-1");
-      }
-    });
-  });
-  
-  function run() {
-    const value = document.getElementById("val").value.trim();
+  <script>
+    const input = document.getElementById("val");
     const results = document.getElementById("results");
+    const buttons = document.querySelectorAll(".round-button");
 
-    if (!/^\d+$/.test(value)) {
-      results.textContent = "Insere numerum integrum non negativum.";
-      return;
+    const BASE36 = "0123456789abcdefghijklmnopqrstuvwxyz";
+    const BASE62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+
+    function parseBase36(text) {
+//      const clean = text.toLowerCase();
+      if (!/^[0-9a-z]+$/.test(text)) {
+        throw new Error("Insere tesseram (literis Latinis)");
+      }
+      let value = 0n;
+      for (const char of text) {
+        value = value * 36n + BigInt(BASE36.indexOf(char));
+      }
+      return value;
     }
 
-    const n = BigInt(value);
-    const sum = (n * (n + 1n)) / 2n;
+    function toBase62(value) {
+      if (value === 0n) return "0";
+      let result = "";
+      while (value > 0n) {
+        result = BASE62[Number(value % 62n)] + result;
+        value /= 62n;
+      }
+      return result;
+    }
 
-    results.textContent = sum.toString();
-  }
+    // Triangular number (grows like x^2/2), then bit scrambling
+    function scramble(x) {
+      let h = (x * (x + 1n)) / 2n;
+      h = h * 0x9E3779B97F4A7C15n + 0x632BE59BD9B4E019n;
+      h ^= h >> 29n;
+      h = h * 0xBF58476D1CE4E5B9n + 0x94D049BB133111EBn;
+      h ^= h >> 31n;
+      h = h * 0x2545F4914F6CDD1Dn + 1n;
+      h ^= h >> 27n;
+      return h;
+    }
+
+    function updateButtons() {
+      let enabled = false;
+      try {
+        enabled = parseBase36(input.value.trim()) > 10n ** 36n;
+      } catch {
+        // Keep buttons disabled for empty or invalid input.
+      }
+      buttons.forEach(button => {
+        button.setAttribute("aria-disabled", String(!enabled));
+      });
+    }
+
+    input.addEventListener("input", updateButtons);
+
+    function run() {
+      try {
+        const n = parseBase36(input.value.trim());
+        results.textContent = toBase62(scramble(n));
+      } catch {
+        results.textContent = "tantum numeri et litterae minores.";
+      }
+    }
+
     window.addEventListener("pageshow", () => {
-    document.getElementById("val").value = "";
-  });  
-</script>
+      input.value = "";
+      results.textContent = "-";
+      updateButtons();
+    });
+
+    updateButtons();
+  </script>
 </body>
 </html>
-
-
-
 
