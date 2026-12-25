@@ -33,6 +33,7 @@ button{border:0;color:#fff;background:#155eef;cursor:pointer;font-weight:bold}
     <a class="round-button" href="p3.html" aria-disabled="true"></a>
     <a class="round-button" href="p4.html" aria-disabled="true"></a>
     <a class="round-button" href="p5.html" aria-disabled="true"></a>
+    <a class="round-button" href="p6.html" aria-disabled="true"></a>
   </main>
 
   <script>
@@ -80,7 +81,7 @@ button{border:0;color:#fff;background:#155eef;cursor:pointer;font-weight:bold}
     function updateButtons() {
       let enabled = false;
       try {
-        enabled = parseBase36(input.value.trim()) > 10n ** 36n;
+        enabled = parseBase36(input.value.trim()) > 10n ** 120n;
       } catch {
         // Keep buttons disabled for empty or invalid input.
       }
